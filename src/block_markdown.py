@@ -60,12 +60,12 @@ def block_to_block_type(block: str) -> BlockType:
 def markdown_to_blocks(markdown: str) -> list[str]:
     # since each block is separated only by one line, ie 2 newlines (\n\n)
     blocks = markdown.split("\n\n")
-    to_return = []
+    final_blocks = []
 
     for block in blocks:
         formatted_block = block.strip()
         
-        if formatted_block != "\n":
-            to_return.append(formatted_block)
+        if formatted_block != "\n": #gets rid of unnecessary newlines
+            final_blocks.append(formatted_block)
     
-    return to_return
+    return final_blocks

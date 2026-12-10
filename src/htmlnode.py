@@ -48,7 +48,7 @@ class LeafNode(HTMLNode):
 
 
 class ParentNode(HTMLNode):
-    def __init__(self, tag: str, children: str, props: dict | None = None) -> None:
+    def __init__(self, tag: str, children: list, props: dict | None = None) -> None:
         super().__init__(tag = tag, value = None, children = children, props = props)
     
     def to_html(self) -> str:

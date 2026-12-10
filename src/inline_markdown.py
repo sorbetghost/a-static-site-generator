@@ -122,6 +122,6 @@ def text_to_textnodes(text: str) -> list[TextNode]:
     italics = split_node_delimiter(bold, "_", TextType.ITALIC)
     code = split_node_delimiter(italics, "`", TextType.CODE)
     images = split_node_image(code)
-    links = split_node_link(images)
+    final = split_node_link(images)
 
-    return links
+    return final
