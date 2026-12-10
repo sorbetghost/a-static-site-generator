@@ -124,8 +124,8 @@ def unordered_list_to_html(unordered_list: str) -> ParentNode:
     for section in sections:
         if section != "":
             stripped = section.strip()
-            temp_leaf = LeafNode("li", stripped)
-            children.append(temp_leaf)
+            node = text_to_children(stripped)
+            children.append(ParentNode("li", node))
     
     parent = ParentNode("ul", children)
 
@@ -138,8 +138,8 @@ def ordered_list_to_html(ordered_list: str) -> ParentNode:
     for section in sections:
         if section != "":
             stripped = section.strip(". ").strip()
-            temp_leaf = LeafNode("li", stripped)
-            children.append(temp_leaf)
+            node = text_to_children(stripped)
+            children.append(ParentNode("li", node))
     
     parent = ParentNode("ol", children)
 
