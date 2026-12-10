@@ -65,7 +65,7 @@ def markdown_to_blocks(markdown: str) -> list[str]:
     for block in blocks:
         formatted_block = block.strip()
         
-        if formatted_block != "\n": #gets rid of unnecessary newlines
+        if formatted_block != "\n" and formatted_block != "": #gets rid of unnecessary newlines
             final_blocks.append(formatted_block)
     
     return final_blocks
