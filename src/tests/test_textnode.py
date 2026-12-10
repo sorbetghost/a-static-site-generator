@@ -46,7 +46,7 @@ class TestTextNode(unittest.TestCase):
     def test_link(self):
         node = TextNode("Link", TextType.LINK, "https://boot.dev")
         html = text_node_to_html_node(node)
-        self.assertEqual(html.tag, "link")
+        self.assertEqual(html.tag, "a")
         self.assertEqual(html.value, "Link")
         self.assertEqual(html.props, {"href": "https://boot.dev"})
     

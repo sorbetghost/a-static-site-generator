@@ -33,11 +33,11 @@ def split_node_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: T
 
 def extract_markdown_images(text: str):
     # matching something that is preceded by ![ or ( and enclosed by ] and ) respectively
-    images = re.findall(r"\!\[+(.*?)\]+\((.*?)\)", text)
+    images = re.findall(r"\!\[+(.*?)\]+\((.*?)\)", text) # this method returns a tuple
     return images
 
 def extract_markdown_links(text: str):
-    links = re.findall(r"\[+(.*?)\]+\((.*?)\)", text)
+    links = re.findall(r"\[+(.*?)\]+\((.*?)\)", text) # this method returns a tuple
     return links
 
 def split_node_image(old_nodes: list[TextNode]) -> list[TextNode]:
@@ -59,7 +59,7 @@ def split_node_image(old_nodes: list[TextNode]) -> list[TextNode]:
         for i in range(len(images)): # this for loop helps us deal with multiple images
             image_alt, image_link = images[i][0], images[i][1]
 
-            snippets = original_text.split(f"![{image_alt}]({image_link})", 1) # deal with one image at a time
+            snippets = original_text.split(f"![{image_alt}]({image_link})", maxsplit=1) # deal with one image at a time
 
             if len(snippets) != 2:
                 raise ValueError("invalid markdown, image section not closed")
