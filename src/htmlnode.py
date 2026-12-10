@@ -1,5 +1,5 @@
 class HTMLNode():
-    def __init__(self, tag: str = None, value: str = None, children: list = None, props: dict = None) -> None:
+    def __init__(self, tag: str = None, value: str = None, children: list[ParentNode] = None, props: dict = None) -> None:
         # tag: a string representing the HTML tag name (e.g. p, a, h1, etc)
         # value: a string representing the value of the HTML tag (e.g. the text inside a paragraph)
         # children: a list of HTMLNode objects representing the children of this node
@@ -48,7 +48,7 @@ class LeafNode(HTMLNode):
 
 
 class ParentNode(HTMLNode):
-    def __init__(self, tag: str, children: list, props: dict | None = None) -> None:
+    def __init__(self, tag: str, children: list[LeafNode], props: dict | None = None) -> None:
         super().__init__(tag = tag, value = None, children = children, props = props)
     
     def to_html(self) -> str:
