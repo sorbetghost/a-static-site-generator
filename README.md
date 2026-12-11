@@ -1,4 +1,4 @@
-i'm lowk geeking out holy shitbr
+i'm lowk geeking out holy shit
 
 the core idea: we want to turn a simple <u>markdown</u> file into an **entire website**.
 - this can be done because markdown has many of the things that allow a website to become a website.
